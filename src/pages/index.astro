@@ -106,7 +106,7 @@ const showReviews = reviews.length > 0 || import.meta.env.DEV;
   <p class="label">What we do</p>
   <h2 class="reveal">Five services. <em>One team.</em></h2>
   {services.map(([t, d, list], i) => (
-    <><span id={`service-${i}`}></span><article class="stack reveal">
+    <><span id={`service-${i}`}></span><article class="stack">
       <div><h3>{t}</h3><p>{d}</p><a class="ghost" href="#quote" data-pick={t}>Enquire about this</a></div>
       <ul>{list.map((l) => <li>{l}</li>)}</ul>
     </article></>
@@ -461,4 +461,10 @@ nav{gap:16px}.brand{margin-right:auto;font-weight:700}.brand img{display:block;h
 #services .stack li{position:relative;z-index:1;color:#fff;padding-left:36px;background:none}
 #services .stack li::before{content:'✓';position:absolute;left:0;top:18px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#0a0a0b;font-size:.8rem;font-weight:700}
 @media(max-width:800px){#services .stack h3{font-size:1.5rem}}
+
+/* service card text: always solid */
+#services .stack{opacity:1!important;filter:none!important}
+#services .stack h3{color:#f5b700}
+#services .stack p,#services .stack li{color:#fff}
+#services .stack .ghost{color:#f5b700;border-color:#f5b700}
 </style>
