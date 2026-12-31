@@ -106,7 +106,7 @@ const showReviews = reviews.length > 0 || import.meta.env.DEV;
   <p class="label">What we do</p>
   <h2 class="reveal">Five services. <em>One team.</em></h2>
   {services.map(([t, d, list], i) => (
-    <><span id={`service-${i}`}></span><article class="stack" style={`top:${90 + i * 18}px`}>
+    <><span id={`service-${i}`}></span><article class="stack reveal">
       <div><h3>{t}</h3><p>{d}</p><a class="ghost" href="#quote" data-pick={t}>Enquire about this</a></div>
       <ul>{list.map((l) => <li>{l}</li>)}</ul>
     </article></>
@@ -239,9 +239,6 @@ const showReviews = reviews.length > 0 || import.meta.env.DEV;
 
   // Desktop only: stacked cards shrink, projects scroll sideways
   mm.add('(min-width: 800px) and (prefers-reduced-motion: no-preference)', () => {
-    const cards = gsap.utils.toArray<HTMLElement>('.stack');
-    cards.slice(0, -1).forEach((c, i) =>
-      gsap.to(c, { scale: .92, filter: 'brightness(.55)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 25%', scrub: true } }));
 
     const track = document.querySelector<HTMLElement>('.track')!;
     track.style.overflow = 'visible';
@@ -453,4 +450,15 @@ nav{gap:16px}.brand{margin-right:auto;font-weight:700}.brand img{display:block;h
 #services{background:radial-gradient(circle at 8% 12%,#f5b70040,transparent 32%),radial-gradient(circle at 95% 55%,#2f7cff4d,transparent 38%),linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/44px 44px,#0d1628}
 /* 5th section: slanted slats with a warm sunset glow */
 .work{background:radial-gradient(ellipse at 50% 115%,#f5b70059,transparent 55%),radial-gradient(circle at 90% 0,#7c4dff45,transparent 40%),radial-gradient(circle at 0 20%,#00b8a940,transparent 35%),repeating-linear-gradient(115deg,#ffffff08 0 2px,transparent 2px 26px),#101a30}
+
+/* services: bright, readable cards */
+#services{counter-reset:svc}
+#services .stack{position:relative;overflow:hidden;counter-increment:svc;--c:#f5b700;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 30%,#16223a),#16223a 65%);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-left:8px solid var(--c);transition:translate .3s,box-shadow .3s}
+#services .stack:nth-of-type(2){--c:#3b9dff}#services .stack:nth-of-type(3){--c:#2fd19a}#services .stack:nth-of-type(4){--c:#ff7a45}#services .stack:nth-of-type(5){--c:#a78bfa}
+#services .stack::after{content:'0' counter(svc);position:absolute;right:24px;bottom:-18px;font-size:9rem;font-weight:700;line-height:1;color:var(--c);opacity:.18;pointer-events:none}
+#services .stack:hover{translate:0 -6px;box-shadow:0 0 40px color-mix(in srgb,var(--c) 45%,transparent)}
+#services .stack h3{font-size:1.9rem;color:#fff}#services .stack p{color:#e3e8f2}
+#services .stack li{position:relative;z-index:1;color:#fff;padding-left:36px;background:none}
+#services .stack li::before{content:'✓';position:absolute;left:0;top:18px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#0a0a0b;font-size:.8rem;font-weight:700}
+@media(max-width:800px){#services .stack h3{font-size:1.5rem}}
 </style>
